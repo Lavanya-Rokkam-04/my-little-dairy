@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eee8ff">
+  <meta name="description" content="A soft lavender daily, weekly and monthly planner.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>My Little Diary ♡</title>
+  <style>
+    :root{--ink:#51476e;--muted:#8e84a8;--lav:#eee8ff;--lav2:#ded3ff;--deep:#8d78c7;--paper:#fff;--line:#eee9f7;--pink:#f9e9f4;--green:#e8f3eb}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(160deg,#f8f5ff,#fbf7fc 55%,#f5f0ff);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:24px 16px 44px}
+    header{text-align:center;padding:14px 8px 20px}
+    .eyebrow{font-size:11px;letter-spacing:2.4px;color:var(--muted);font-weight:700}
+    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(34px,8vw,48px);margin:8px 0 5px;color:#7563a5}
+    .sub{color:var(--muted);font-size:13px}
+    .date-line{margin:16px auto 0;display:inline-flex;background:#fff9;padding:8px 14px;border:1px solid #eee8fa;border-radius:30px;font-size:12px;color:#7d719d}
+    .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 16px}
+    .tab{border:1px solid #e6def7;background:#ffffffa8;color:#7b6d9f;border-radius:16px;padding:13px 8px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 12px #7662a00a}
+    .tab.active{background:var(--lav2);border-color:#d4c5ff;color:#594c83}
+    .tab small{display:block;font-size:11px;font-weight:500;margin-top:3px;opacity:.8}
+    .panel{background:#ffffffdf;border:1px solid #eee9f8;border-radius:24px;padding:20px;box-shadow:0 12px 35px #7462a012}
+    .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+    h2{font:500 25px Georgia,serif;margin:0 0 4px;color:#6e5d9a}
+    .hint{font-size:12px;color:var(--muted)}
+    .count{background:#f1edff;color:#7766a8;border-radius:30px;padding:7px 11px;font-size:12px;white-space:nowrap}
+    .addrow{display:flex;gap:8px;margin:14px 0 8px}
+    input,select{font:inherit;color:var(--ink);background:#fcfbff;border:1px solid #e8e1f5;border-radius:13px;padding:12px;min-width:0;outline:none}
+    input:focus,select:focus{border-color:#b9a8ec;box-shadow:0 0 0 3px #eee8ff}
+    #taskInput{flex:1}
+    .add{border:0;background:#8d78c7;color:white;border-radius:13px;padding:0 17px;font-weight:700;font-size:20px;cursor:pointer}
+    .tasklist{display:grid;gap:8px;margin-top:12px}
+    .task{display:flex;align-items:center;gap:10px;padding:12px 12px;border:1px solid #f0ecf8;border-radius:15px;background:#fff}
+    .task input{accent-color:#8d78c7;width:18px;height:18px;padding:0;flex:none}
+    .task .tasktext{flex:1;overflow-wrap:anywhere;font-size:14px}
+    .task.done .tasktext{text-decoration:line-through;color:#aaa1bb}
+    .delete{border:0;background:transparent;color:#b2a8c6;font-size:19px;cursor:pointer;padding:2px 5px}
+    .empty{text-align:center;padding:28px 10px;color:#a49ab8;font:italic 16px Georgia,serif}
+    .bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .mini{background:#ffffffb8;border:1px solid #eee9f8;border-radius:18px;padding:15px}
+    .mini h3{font:500 17px Georgia,serif;margin:0 0 8px;color:#7765a1}
+    .mini p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+    .settings{margin-top:16px;background:#f7f3ff;border:1px solid #e9e1fa;border-radius:20px;padding:16px}
+    .settings summary{cursor:pointer;font-weight:700;color:#76659d;font-size:14px}
+    .reminders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+    .reminders label{font-size:11px;color:var(--muted);display:grid;gap:6px}
+    .reminders input{width:100%}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .secondary{border:1px solid #dcd2f1;background:#fff;color:#76659d;border-radius:12px;padding:10px 12px;font:inherit;font-size:12px;cursor:pointer}
+    .note{font-size:11px;color:#978eaa;line-height:1.5;margin:12px 2px 0}
+    footer{text-align:center;color:#a99fba;font:italic 13px Georgia,serif;margin:22px 0 0}
+    @media(max-width:480px){.wrap{padding:16px 12px 32px}.panel{padding:16px}.bottom{grid-template-columns:1fr}.tab{padding:11px 5px}.reminders{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">A LITTLE SPACE FOR YOUR PLANS</div>
+    <h1>My Little Diary ♡</h1>
+    <div class="sub">soft plans · small steps · lovely days</div>
+    <div class="date-line" id="todayLabel"></div>
+  </header>
+
+  <nav class="tabs" aria-label="Planner sections">
+    <button class="tab active" data-view="daily">☼ Daily<small>today's list</small></button>
+    <button class="tab" data-view="weekly">✿ Weekly<small>this week</small></button>
+    <button class="tab" data-view="monthly">♡ Monthly<small>this month</small></button>
+  </nav>
+
+  <main class="panel">
+    <div class="panel-head">
+      <div><h2 id="viewTitle">Today's little plans</h2><div class="hint" id="viewHint">One thing at a time. You've got this.</div></div>
+      <div class="count" id="count">0 / 0 done</div>
+    </div>
+    <form class="addrow" id="addForm">
+      <input id="taskInput" maxlength="120" placeholder="Write a task to remember…" autocomplete="off" aria-label="New task">
+      <button class="add" type="submit" aria-label="Add task">+</button>
+    </form>
+    <div class="tasklist" id="taskList"></div>
+    <div class="empty" id="emptyState">Your page is waiting for your plans ♡</div>
+  </main>
+
+  <section class="bottom">
+    <div class="mini"><h3>Little progress ✨</h3><p id="progressText">Every checked task is a little win.</p></div>
+    <div class="mini"><h3>A gentle reminder 🌷</h3><p>Your plans don't have to be perfect. Just make them yours.</p></div>
+  </section>
+
+  <details class="settings">
+    <summary>♡ Reminder settings</summary>
+    <div class="reminders">
+      <label>Morning reminder<input type="time" id="morningTime" value="08:00"></label>
+      <label>Evening reminder<input type="time" id="eveningTime" value="20:00"></label>
+    </div>
+    <div class="actions">
+      <button class="secondary" id="enableNotifications">Enable notifications</button>
+      <button class="secondary" id="saveReminders">Save reminder times</button>
+    </div>
+    <p class="note" id="reminderStatus">Notifications work when this diary is open and your browser allows them. A closed browser may not deliver exact scheduled reminders without a push-notification server.</p>
+  </details>
+  <footer>made with a little love ♡</footer>
+</div>
+<script>
+(() => {
+  const STORAGE='myLittleDiary.v1';
+  const views={
+    daily:{title:"Today's little plans",hint:"One thing at a time. You've got this."},
+    weekly:{title:"This week's plans",hint:"A few gentle goals for the week ahead."},
+    monthly:{title:"This month's dreams",hint:"Make room for the things that matter."}
+  };
+  let current='daily';
+  let data={daily:[],weekly:[],monthly:[],morning:'08:00',evening:'20:00'};
+  try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved)data={...data,...saved}}catch(e){}
+  const $=id=>document.getElementById(id);
+  $('todayLabel').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+  function persist(){localStorage.setItem(STORAGE,JSON.stringify(data))}
+  function render(){
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===current));
+    $('viewTitle').textContent=views[current].title;$('viewHint').textContent=views[current].hint;
+    const list=data[current]||[],done=list.filter(x=>x.done).length;
+    $('count').textContent=`${done} / ${list.length} done`;
+    $('taskList').innerHTML='';
+    $('emptyState').style.display=list.length?'none':'block';
+    list.forEach((task,i)=>{
+      const row=document.createElement('div');row.className='task'+(task.done?' done':'');
+      const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;check.setAttribute('aria-label','Mark complete');
+      check.addEventListener('change',()=>{task.done=check.checked;persist();render()});
+      const text=document.createElement('span');text.className='tasktext';text.textContent=task.text;
+      const del=document.createElement('button');del.className='delete';del.textContent='×';del.setAttribute('aria-label','Delete task');
+      del.addEventListener('click',()=>{data[current].splice(i,1);persist();render()});
+      row.append(check,text,del);$('taskList').append(row);
+    });
+    $('progressText').textContent=list.length?`${done} of ${list.length} tasks completed in this section. ${done===list.length?'Lovely work! ♡':'Keep going at your own pace.'}`:'Every checked task is a little win.';
+  }
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{current=b.dataset.view;render()}));
+  $('addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('taskInput').value.trim();if(!v)return;data[current].push({text:v,done:false});$('taskInput').value='';persist();render()});
+  $('morningTime').value=data.morning;$('eveningTime').value=data.evening;
+  $('saveReminders').addEventListener('click',()=>{data.morning=$('morningTime').value;data.evening=$('eveningTime').value;persist();$('reminderStatus').textContent=`Saved: ${data.morning} and ${data.evening}. Keep the diary open for in-app scheduled notifications.`;scheduleReminders()});
+  $('enableNotifications').addEventListener('click',async()=>{
+    if(!('Notification'in window)){$('reminderStatus').textContent='This browser does not support notifications.';return}
+    const p=await Notification.requestPermission();
+    $('reminderStatus').textContent=p==='granted'?'Notifications enabled. Save your reminder times to schedule them while the app is open.':'Notifications were not enabled. You can change this in browser settings.';
+    scheduleReminders();
+  });
+  let timers=[];
+  function scheduleReminders(){
+    timers.forEach(clearTimeout);timers=[];
+    if(!('Notification'in window)||Notification.permission!=='granted')return;
+    const now=new Date();
+    [data.morning,data.evening].forEach((t,idx)=>{
+      if(!t)return;const [h,m]=t.split(':').map(Number);const target=new Date();target.setHours(h,m,0,0);if(target<=now)target.setDate(target.getDate()+1);
+      const delay=target-now;
+      timers.push(setTimeout(()=>{try{new Notification('My Little Diary ♡',{body:idx===0?'A fresh day is waiting. Take a look at your plans.':'A little evening check-in: how did your day go?',icon:'icon.svg'})}catch(e){}scheduleReminders()},delay));
+    });
+  }
+  if('serviceWorker'in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+  render();scheduleReminders();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleReminders()});
+})();
+</script>
+</body>
+</html>

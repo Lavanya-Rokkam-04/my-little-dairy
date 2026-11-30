@@ -1,0 +1,13 @@
+{
+  "name": "My Little Diary",
+  "short_name": "Little Diary",
+  "description": "A soft lavender daily, weekly and monthly planner.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f5ff",
+  "theme_color": "#eee8ff",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
